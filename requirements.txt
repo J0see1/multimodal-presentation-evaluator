@@ -1,0 +1,10 @@
+numpy
+pandas
+opencv-python
+mediapipe
+librosa
+faster-whisper
+sentence-transformers
+moviepy
+jupyter
+notebook
