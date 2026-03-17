@@ -1,1 +1,7 @@
 /data
+/.venv
+.env
+debug_haar.py
+debug_face.py
+test_modalities.py
+face_landmarker.task
