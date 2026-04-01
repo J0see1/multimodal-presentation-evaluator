@@ -1,11 +1,19 @@
-numpy
-pandas
+# Visual Delivery (Phase 1)
 opencv-python
 mediapipe
+
+# Audio Delivery (Phase 2)
+moviepy
 librosa
 faster-whisper
-sentence-transformers
-moviepy
+
+# Data Processing & Environment
+numpy
 jupyter
 notebook
-vllm
+
+# Visual Content & Evaluator (Phase 3 & 4)
+transformers<4.50.0
+torchvision
+timm
+accelerate==0.34.2
