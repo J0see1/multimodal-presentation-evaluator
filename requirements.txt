@@ -17,3 +17,5 @@ transformers<4.50.0
 torchvision
 timm
 accelerate==0.34.2
+streamlit==1.57.0
+easyocr==1.7.2
