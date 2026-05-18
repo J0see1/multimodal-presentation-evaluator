@@ -19,3 +19,8 @@ timm
 accelerate==0.34.2
 streamlit==1.57.0
 easyocr==1.7.2
+einops
+sentencepiece
+pandas
+scikit-learn
+jiwer
