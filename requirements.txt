@@ -1,26 +1,37 @@
-# Visual Delivery (Phase 1)
+# 1. Visual Delivery (Gaze & Deteksi Wajah)
 opencv-python
 mediapipe
 
-# Audio Delivery (Phase 2)
+# 2. Audio Delivery (Fitur Akustik & Transkripsi Suara)
 moviepy
 librosa
 faster-whisper
 
-# Data Processing & Environment
+# 3. Pemrosesan Slide (Keyframe & OCR)
+scikit-image
+paddleocr==2.8.1
+paddlepaddle
+
+# 4. NLP & Elaborasi Materi (Topik, Coherence, Keyphrase)
+sentence-transformers
+yake
+scikit-learn
+jiwer
+
+# 6. Web App, Data Processing, & ML Utils
+streamlit==1.57.0
 numpy
+pandas
+joblib
 jupyter
 notebook
 
-# Visual Content & Evaluator (Phase 3 & 4)
-transformers<4.50.0
-torchvision
-timm
-accelerate==0.34.2
-streamlit==1.57.0
-easyocr==1.7.2
-einops
-sentencepiece
-pandas
-scikit-learn
-jiwer
+# ==========================================
+# ⚠️ CATATAN INSTALASI UNTUK WINDOWS (CONDA):
+# ==========================================
+# JANGAN menginstal PyTorch / Torchvision melalui file ini di Windows!
+# Instal PyTorch + CUDA secara manual TERLEBIH DAHULU dengan perintah berikut:
+# conda install pytorch torchvision torchaudio pytorch-cuda=11.8 -c pytorch -c nvidia
+#
+# Setelah PyTorch selesai terinstal, barulah jalankan:
+# pip install -r requirements.txt

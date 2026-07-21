@@ -1,8 +1,44 @@
+# === Data & Models ===
 /data/
-/.venv
+/models/
+
+# === Python Environments ===
+/.venv/
+/venv/
+/env/
 .env
-debug_haar.py
-debug_face.py
-test_modalities.py
-face_landmarker.task
-LecEval
+
+# === Python Caches & Bytecode ===
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# === Jupyter Notebooks ===
+.ipynb_checkpoints/
+notebooks/*.png
+notebooks/*.jpg
+
+# === Output, Scratch, & Temp Files ===
+/results/
+/scratch/
+debug_res.json
+*.pdf
+/helper/
+/poster/
+
+# === Streamlit ===
+.streamlit/secrets.toml
+.streamlit
+
+# === OS Generated Files ===
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+Desktop.ini
+
+context.md
