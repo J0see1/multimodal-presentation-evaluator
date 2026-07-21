@@ -17,8 +17,8 @@ Sistem evaluasi performa presentasi akademik mahasiswa secara otomatis menggunak
 
 Sistem ini dibangun sebagai Tugas Akhir dengan pipeline evaluasi yang terdiri dari empat aspek utama:
 
-| Aspek                | Metode Ekstraksi                               | Model Prediksi |
-| -------------------- | ---------------------------------------------- | -------------- |
+| Aspek                | Metode Ekstraksi                               |
+| -------------------- | ---------------------------------------------- |
 | **Interaksi Visual** | MediaPipe FaceLandmarker + Haar Cascade        |
 | **Dinamika Suara**   | Librosa (Akustik) + Faster-Whisper (Transkrip) |
 | **Relevansi Materi** | SBERT + YAKE (Keyphrase)                       |
