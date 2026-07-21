@@ -82,6 +82,7 @@ multimodal-presentation-evaluator/
 ├── notebooks/              # Jupyter Notebook eksperimen & visualisasi
 ├── data/                   # Dataset (diabaikan oleh Git)
 └── results/                # Output hasil evaluasi (diabaikan oleh Git)
+├── dataset/                # Dataset untuk evaluasi
 ```
 
 ---
