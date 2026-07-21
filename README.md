@@ -17,12 +17,12 @@ Sistem evaluasi performa presentasi akademik mahasiswa secara otomatis menggunak
 
 Sistem ini dibangun sebagai Tugas Akhir dengan pipeline evaluasi yang terdiri dari empat aspek utama:
 
-| Aspek | Metode Ekstraksi | Model Prediksi |
-|---|---|---|
-| **Interaksi Visual** | MediaPipe FaceLandmarker + Haar Cascade | Random Forest |
-| **Dinamika Suara** | Librosa (Akustik) + Faster-Whisper (Transkrip) | Random Forest |
-| **Relevansi Materi** | SBERT + YAKE (Keyphrase) | Random Forest |
-| **Elaborasi Materi** | SBERT + TF-IDF + Lexical Metrics | Random Forest |
+| Aspek                | Metode Ekstraksi                               | Model Prediksi |
+| -------------------- | ---------------------------------------------- | -------------- |
+| **Interaksi Visual** | MediaPipe FaceLandmarker + Haar Cascade        |
+| **Dinamika Suara**   | Librosa (Akustik) + Faster-Whisper (Transkrip) |
+| **Relevansi Materi** | SBERT + YAKE (Keyphrase)                       |
+| **Elaborasi Materi** | SBERT + TF-IDF + Lexical Metrics               |
 
 ---
 
@@ -30,32 +30,32 @@ Sistem ini dibangun sebagai Tugas Akhir dengan pipeline evaluasi yang terdiri da
 
 ### Environment Python
 
-| Komponen | Detail |
-|---|---|
-| **Package Manager** | Miniconda 3 |
-| **Nama Environment** | `mpe_env` |
-| **Versi Python** | **3.12.13** |
-| **CUDA Toolkit** | 11.8 (via `pytorch-cuda=11.8`) |
+| Komponen             | Detail                         |
+| -------------------- | ------------------------------ |
+| **Package Manager**  | Miniconda 3                    |
+| **Nama Environment** | `mpe_env`                      |
+| **Versi Python**     | **3.12.13**                    |
+| **CUDA Toolkit**     | 11.8 (via `pytorch-cuda=11.8`) |
 
 ### Library Utama
 
-| Library | Versi | Kegunaan |
-|---|---|---|
-| `torch` (PyTorch) | **2.5.1** | Backend deep learning (GPU/CPU) |
-| `opencv-python` | **4.11.0.86** | Pemrosesan frame video & Haar Cascade |
-| `mediapipe` | **0.10.35** | Face Landmarker (478 titik landmark wajah & iris) |
-| `faster-whisper` | **1.2.1** | Transkripsi suara (model: Whisper Medium) |
-| `sentence-transformers` | **5.5.1** | SBERT untuk semantic similarity (NLP) |
-| `streamlit` | **1.57.0** | Antarmuka web aplikasi evaluasi |
-| `paddleocr` | **2.9.1** | Ekstraksi teks dari gambar slide |
-| `scikit-learn` | **1.8.0** | Pelatihan & inferensi model Random Forest |
-| `librosa` | **0.11.0** | Ekstraksi fitur akustik (F0, RMS, ZCR) |
-| `yake` | **0.4.8** | Ekstraksi keyphrase berbasis statistik |
-| `scikit-image` | **0.26.0** | SSIM untuk deteksi pergantian slide |
-| `numpy` | **2.4.6** | Komputasi numerik |
-| `pandas` | **3.0.3** | Manajemen data tabular |
-| `moviepy` | **2.2.1** | Ekstraksi track audio dari video |
-| `joblib` | **1.5.3** | Muat/simpan model Machine Learning (`.pkl`) |
+| Library                 | Versi         | Kegunaan                                          |
+| ----------------------- | ------------- | ------------------------------------------------- |
+| `torch` (PyTorch)       | **2.5.1**     | Backend deep learning (GPU/CPU)                   |
+| `opencv-python`         | **4.11.0.86** | Pemrosesan frame video & Haar Cascade             |
+| `mediapipe`             | **0.10.35**   | Face Landmarker (478 titik landmark wajah & iris) |
+| `faster-whisper`        | **1.2.1**     | Transkripsi suara (model: Whisper Medium)         |
+| `sentence-transformers` | **5.5.1**     | SBERT untuk semantic similarity (NLP)             |
+| `streamlit`             | **1.57.0**    | Antarmuka web aplikasi evaluasi                   |
+| `paddleocr`             | **2.9.1**     | Ekstraksi teks dari gambar slide                  |
+| `scikit-learn`          | **1.8.0**     | Pelatihan & inferensi model Random Forest         |
+| `librosa`               | **0.11.0**    | Ekstraksi fitur akustik (F0, RMS, ZCR)            |
+| `yake`                  | **0.4.8**     | Ekstraksi keyphrase berbasis statistik            |
+| `scikit-image`          | **0.26.0**    | SSIM untuk deteksi pergantian slide               |
+| `numpy`                 | **2.4.6**     | Komputasi numerik                                 |
+| `pandas`                | **3.0.3**     | Manajemen data tabular                            |
+| `moviepy`               | **2.2.1**     | Ekstraksi track audio dari video                  |
+| `joblib`                | **1.5.3**     | Muat/simpan model Machine Learning (`.pkl`)       |
 
 ---
 
@@ -91,6 +91,7 @@ multimodal-presentation-evaluator/
 Panduan ini menjelaskan langkah-langkah untuk menjalankan kembali seluruh sistem dari awal di mesin baru.
 
 ### Prasyarat
+
 - Sistem Operasi: **Windows 10/11**
 - GPU dengan CUDA-capable (direkomendasikan: NVIDIA, VRAM ≥ 4 GB)
 - [Miniconda](https://www.anaconda.com/download/success) sudah terinstal
@@ -188,10 +189,10 @@ Aplikasi akan terbuka secara otomatis di browser pada alamat `http://localhost:8
 
 ### Troubleshooting Umum
 
-| Masalah | Solusi |
-|---|---|
-| `CUDA out of memory` | Kurangi beban proses (jalankan Visual & Audio secara terpisah), atau gunakan CPU mode |
-| `face_landmarker.task not found` | Pastikan file sudah diunduh ke folder `models/` (Langkah 5) |
-| `ModuleNotFoundError` | Pastikan environment `mpe_env` aktif: `conda activate mpe_env` |
-| `PaddleOCR error saat pertama kali` | Model PaddleOCR akan diunduh otomatis saat pertama dijalankan, pastikan koneksi internet tersedia |
-| Transkripsi lambat / error | Model Whisper Medium (~1.5 GB) diunduh ke cache HuggingFace saat pertama jalan; pastikan storage cukup |
+| Masalah                             | Solusi                                                                                                 |
+| ----------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| `CUDA out of memory`                | Kurangi beban proses (jalankan Visual & Audio secara terpisah), atau gunakan CPU mode                  |
+| `face_landmarker.task not found`    | Pastikan file sudah diunduh ke folder `models/` (Langkah 5)                                            |
+| `ModuleNotFoundError`               | Pastikan environment `mpe_env` aktif: `conda activate mpe_env`                                         |
+| `PaddleOCR error saat pertama kali` | Model PaddleOCR akan diunduh otomatis saat pertama dijalankan, pastikan koneksi internet tersedia      |
+| Transkripsi lambat / error          | Model Whisper Medium (~1.5 GB) diunduh ke cache HuggingFace saat pertama jalan; pastikan storage cukup |
